@@ -1,0 +1,15 @@
+{
+  // "name" PHẢI trùng tên project trên Cloudflare (chữ thường, gạch nối).
+  // Nếu project của anh tên khác, sửa dòng này cho khớp.
+  "name": "mb-form-quangcao",
+  "compatibility_date": "2024-11-01",
+
+  // Mã Worker: xử lý /api (proxy) + fallback phục vụ file tĩnh
+  "main": "worker.js",
+
+  // Thư mục file tĩnh (index.html nằm trong này)
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  }
+}

@@ -9,7 +9,7 @@
 // ============================================================================
 
 // >>> exec URL của web app Apps Script (chỉ nằm phía máy chủ, trình duyệt không thấy) <<<
-const EXEC_URL = 'https://script.google.com/macros/s/AKfycbwMtvn8nnISuTL2Io_VpxmGj__Uc40QQkzOufFSx5L6jZV-DxmkkBl495UFBfvApiF2/exec';
+const EXEC_URL = 'https://script.google.com/macros/s/AKfycbxcslr6LCe6TTPqMNpT8YO-jzPMUkSNyDfCNUhY2ZoqFooiH-PZ6SrXbbxsFdsNXdK5/exec';
 
 export default {
   async fetch(request, env) {

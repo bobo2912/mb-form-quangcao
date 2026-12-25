@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Đăng ký quảng cáo trên App MBBank</title>
+   <script src="https://cdn.tailwindcss.com"></script>
+
+   <!-- ĐÃ GỠ link font Google (fonts.googleapis.com / fonts.gstatic.com) để trang không gọi domain Google. Dùng font hệ thống. -->
+
+   <!-- ===== STYLE (gộp từ StyleBase/StyleForm/StylePopup/StyleWelcome) ===== -->
+   <style>
+    /* ===== NỀN CHUNG ===== */
+    body { font-family: 'Be Vietnam Pro', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background-color: #f3f4f6; }
+    .form-description { font-size: 0.875rem; color: #6b7280; }
+    @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    /* ===== FORM ===== */
+    .question-card { background-color: white; padding: 1.5rem; border-radius: 0.75rem; border: 1px solid #e5e7eb; transition: box-shadow 0.2s, border-color 0.2s; }
+    .form-input { background-color: #f9fafb; border: 1px solid #d1d5db; transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s; }
+    .form-input:focus { background-color: white; border-color: #2563eb; box-shadow: 0 0 0 1px #2563eb; outline: none; }
+    .error-message { color: #ef4444; font-size: 0.875rem; margin-top: 0.5rem; display: none; }
+    .input-error { border-color: #ef4444 !important; box-shadow: 0 0 0 1px #f87171 !important; }
+    label:has(input[type="radio"]:checked) { border-color: #2563eb; background-color: #eff6ff; }
+    .step-label { font-size: 0.8rem; font-weight: 600; color: #2563eb; margin-bottom: 0.5rem; }
+    .char-counter { font-size: 0.75rem; color: #9ca3af; text-align: right; margin-top: 0.25rem; }
+    /* ===== POPUP TRẠNG THÁI ===== */
+    .popup-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 9999; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; }
+    .popup-overlay.active { opacity: 1; visibility: visible; }
+    .popup-content { background: white; padding: 2rem; border-radius: 0.75rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1rem; box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); width: 90%; max-width: 400px; }
+    .info-box-popup img { max-height: 220px; object-fit: contain; background: #fff; }
+    /* ===== WELCOME / LOCK MODAL ===== */
+    .welcome-modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.75); display: flex; align-items: center; justify-content: center; z-index: 10000; }
+    .welcome-modal-content { background: white; padding: 2rem; border-radius: 0.75rem; text-align: center; width: 90%; max-width: 550px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2); animation: fadeIn 0.3s ease-out; }
+    .welcome-modal-title { font-size: 1.5rem; font-weight: 700; color: #111827; margin-bottom: 1rem; }
+    .welcome-modal-message { color: #4b5563; margin-bottom: 2rem; line-height: 1.6; text-align: left; }
+    .welcome-modal-message a { color: #2563eb; text-decoration: underline; font-weight: 600; }
+    .welcome-modal-message a:hover { color: #1d4ed8; }
+    .welcome-modal-button { background-color: #2563eb; color: white; font-weight: 600; padding: 0.75rem 1.5rem; border-radius: 0.5rem; border: none; cursor: pointer; transition: background-color 0.2s; width: 100%; margin-top: 1rem; }
+    .welcome-modal-button:hover { background-color: #1d4ed8; }
+   </style>
+</head>
+<body class="bg-gray-100">
+   <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+
+       <div id="main-header" class="mb-8 bg-white p-6 md:p-8 rounded-xl border border-gray-200 shadow-sm">
+           <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Đăng ký quảng cáo trên App MBBank</h1>
+           <div class="space-y-3 text-sm text-gray-700 bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg">
+               <p>Đăng ký các app push cho tuần. <strong>CHECK KỸ LỊCH PUSH HIỆN CÓ TRƯỚC KHI ĐĂNG KÝ.</strong> Lịch push được cập nhật tự động ở đây: <a href="https://docs.google.com/spreadsheets/d/11pwWau0koRhsOxO61v4q9Mgr9D8tDNiFHa4IaDGl024/edit#gid=0" target="_blank" class="text-blue-600 font-semibold hover:underline">Link Lịch Push</a>.</p>
+               <p>Sau khi đăng ký cần có CBQL từng phân khúc phê duyệt, yêu cầu mới được triển khai:</p>
+               <ul class="list-none ml-4 space-y-1">
+                   <li>- <strong>Tập KH Mass:</strong> Anh Mai Huy Phương - phuongmh</li>
+                   <li>- <strong>Tập KH Priority:</strong> Chị Lại Thuỳ Trang - tranglt32</li>
+                   <li>- <strong>Tập KH Private:</strong> Anh Lê Thành Nam - lethanhnam</li>
+               </ul>
+                 <div class="form-description mt-2 space-y-1 bg-gray-50 p-3 rounded-md border">
+                       <p>Từ ngày 1/7/2025 căn cứ vào <strong>Thông báo Quy trình phối hợp thực hiện triển khai CTKD, truyền thông cho KHCN số 22052192/TB-NHS</strong>, Retention sẽ không nhận dữ liệu từ file mà sẽ chỉ nhận trực tiếp từ Khối Dữ liệu qua luồng đăng ký ticket DVNB.</p>
+                             <p class="mt-4">Trước khi đăng ký push lẻ, Đơn vị kinh doanh cần lấy Key_order để đem đi tạo ticket trên dichvunoibo của Khối dữ liệu để khởi tạo tập khách hàng và có mã SDP. Cụ thể như sau:</p>
+                             <p class="mt-2"><strong>Bước 1:</strong> Lấy mã Key_Order <a href="https://script.google.com/macros/s/AKfycbyejw04TUgRp1Z9BRk_hK0hFr0A2-levReHQuqWeOoOjfUgAc8MX6-MCEV3YQ4d70kr/exec" target="_blank">TẠI ĐÂY</a></p>
+                             <p class="mt-2"><strong>Bước 2:</strong> Sử dụng mã Key_Order này để gửi lên dichvunoibo để khởi tạo ticket, khi này bạn sẽ có mã SDP của ticket.</p>
+                             <p class="mt-2"><strong>Bước 3:</strong> Điền key_order cùng mã SDP vào form đăng ký push lẻ mà không cần đợi dữ liệu.</p>
+                 </div>
+                <p class="font-bold mt-2">LƯU Ý cho lịch quảng cáo của phân khúc Priority:</p>
+                <ul class="list-none ml-4 space-y-1">
+                   <li>- ĐVKD đăng ký chương trình truyền thông từ thứ 5 tuần T-1 đến thứ 4 tuần T tại link. Check lịch trống còn để đăng ký tại Link đảm bảo 1 KH chỉ nhận 2 push/popup/ngày.</li>
+                   <li>- Các chương trình đăng ký sau thời gian trên, sẽ phê duyệt trong tuần tiếp theo.</li>
+                   <li>- Tối thiểu trước 2 ngày truyền thông, ĐVKD gửi materials cho team Retention.</li>
+                   <li>- Để đảm bảo trải nghiệm KH tốt nhất, các tin gửi ALL sẽ không được gửi mass nữa mà sẽ lọc loại bỏ các khách hàng không quan tâm tới nội dung quảng cáo sau 4 lần nhận tin, được xác định như sau:<br/>
+                   /-- Chỉ được gửi quảng cáo tới các KH chưa nhận đủ 4 push cùng 1 nội dung sản phẩm đó<br/>
+                   /-- Nếu KH đã nhận đủ 4 push, chỉ gửi tới các KH có tương tác với push hoặc sản phẩm được push. Các KH không có tương tác phải được lọc bỏ và 2 tháng sau mới được tiếp cận lại
+                   </li>
+               </ul>
+           </div>
+       </div>
+
+       <form id="survey-form" novalidate class="space-y-6">
+
+           <!-- ===== BƯỚC 0: CHỌN PHÂN KHÚC & NGÀY THEO LỊCH SLOT ===== -->
+           <div id="session-0" class="space-y-6">
+               <p class="step-label">Bước 1 trên 3 - Chọn phân khúc &amp; ngày gửi tin</p>
+               <div class="question-card" id="card-segmentPick">
+                   <label class="block text-gray-800 font-semibold">Phân khúc khách hàng cần quảng cáo <span class="text-red-500">*</span></label>
+                   <div class="form-description mt-2 space-y-1 bg-gray-50 p-3 rounded-md border">
+                       <p>Đối với Priority, yêu cầu xác định số lượng KH và chân dung KH Priority có đặc điểm cụ thể, rõ ràng để tăng hiệu quả tỷ lệ convert. Min tỷ lệ convert = 3%</p>
+                       <p>Phân khúc Private có thể gửi thẳng email cho anh Anh Lê Thành Nam - Không cần đăng ký</p>
+                   </div>
+                   <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                       <label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer">
+                           <input type="radio" name="segmentPick" value="Mass" class="h-4 w-4 text-blue-600 border-gray-300">
+                           <span class="ml-3 text-gray-700">Mass</span>
+                       </label>
+                       <label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer">
+                           <input type="radio" name="segmentPick" value="Priority" class="h-4 w-4 text-blue-600 border-gray-300">
+                           <span class="ml-3 text-gray-700">Priority</span>
+                       </label>
+                   </div>
+               </div>
+               <div class="question-card" id="card-slotCalendar">
+                   <label class="block text-gray-800 font-semibold">Ngày muốn gửi tin <span class="text-red-500">*</span></label>
+                   <p class="form-description mb-3">Mỗi ngày tối đa <span id="slot-max">3</span> đăng ký/phân khúc (không tính đăng ký bị Từ chối).</p>
+                   <div id="slot-calendar" class="slot-calendar"></div>
+                   <p id="step0-error" class="error-message">Vui lòng chọn phân khúc và ngày gửi tin.</p>
+               </div>
+               <button type="button" id="step0-next" class="w-full bg-blue-600 text-white font-semibold py-3 px-4 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all shadow-lg hover:shadow-xl">Tiếp tục</button>
+           </div>
+
+           <!-- ===== BƯỚC 1: THÔNG TIN CHUNG ===== -->
+           <div id="session-1" class="hidden space-y-6">
+               <p class="step-label">Bước 2 trên 3 – Thông tin chung</p>
+               <div class="question-card" id="card-email">
+                   <label for="email" class="block text-gray-800 font-semibold">1. Email <span class="text-red-500">*</span></label>
+                   <p class="form-description mb-3">Email phải có đuôi @mbbank.com.vn</p>
+                   <input type="email" id="email" name="email" class="form-input block w-full rounded-md shadow-sm" required>
+                   <p id="email-error" class="error-message">Vui lòng nhập email hợp lệ (vd: ten@mbbank.com.vn).</p>
+               </div>
+
+               <div class="question-card" id="card-department">
+                   <label for="department" class="block text-gray-800 font-semibold">2. Anh/Chị thuộc phòng ban, đơn vị nào? <span class="text-red-500">*</span></label>
+                   <select id="department" name="department" class="form-input mt-3 block w-full rounded-md shadow-sm" required>
+                       <option value="" disabled selected>-- Chọn đơn vị --</option>
+                       <option value="NHS - Kinh doanh thẻ">NHS - Kinh doanh thẻ</option>
+                       <option value="NHS - Partnership">NHS - Partnership</option>
+                       <option value="NHS - Beyond Banking">NHS - Beyond Banking</option>
+                       <option value="NHS - Kinh doanh số">NHS - Kinh doanh số</option>
+                       <option value="KHCN - TT Private">KHCN - TT Private</option>
+                       <option value="KHCN - TT Priority">KHCN - TT Priority</option>
+                       <option value="SP&MKT - Retention">SP&MKT - Retention</option>
+                       <option value="SP&MKT - Marketing">SP&MKT - Marketing</option>
+                       <option value="other">Khác (vui lòng ghi rõ)</option>
+                   </select>
+                   <input type="text" id="department_other" name="department_other" class="form-input mt-2 hidden w-full rounded-md shadow-sm" placeholder="Nhập tên đơn vị khác">
+                   <p id="department-error" class="error-message">Vui lòng chọn phòng ban hoặc điền vào ô 'Khác'.</p>
+               </div>
+
+               <div class="question-card" id="card-fullName">
+                   <label for="fullName" class="block text-gray-800 font-semibold">3. Họ và tên của anh/chị <span class="text-red-500">*</span></label>
+                   <input type="text" id="fullName" name="fullName" class="form-input mt-3 block w-full rounded-md shadow-sm" required>
+                   <p id="fullName-error" class="error-message">Vui lòng nhập họ và tên.</p>
+               </div>
+
+               <div class="question-card" id="card-programGoal">
+                   <label for="programGoal" class="block text-gray-800 font-semibold">4. Chương trình/sản phẩm có nhu cầu quảng cáo và mục tiêu kinh doanh <span class="text-red-500">*</span></label>
+                    <p class="form-description mb-3">Mục tiêu cụ thể, rõ ràng (tăng doanh thu bao nhiêu, từ sản phẩm gì, phân khúc Priority chiếm bao nhiêu %, touch tới bao nhiêu KH, tỷ lệ convert bao nhiêu...) Đảm bảo đạt mục tiêu Push/Popup min 3%.</p>
+                   <textarea id="programGoal" name="programGoal" rows="4" class="form-input block w-full rounded-md shadow-sm" required></textarea>
+                   <p id="programGoal-error" class="error-message">Vui lòng nhập mục tiêu chương trình.</p>
+               </div>
+
+               <div class="question-card" id="card-productUnit">
+                   <label for="productUnit" class="block text-gray-800 font-semibold">5. Đơn vị / Sản phẩm truyền thông <span class="text-red-500">*</span></label>
+                   <select id="productUnit" name="productUnit" class="form-input mt-3 block w-full rounded-md shadow-sm" required>
+                       <option value="" disabled selected>-- Chọn sản phẩm --</option>
+                       <option value="MB - Tiết kiệm">MB - Tiết kiệm</option>
+                       <option value="MB - Vay">MB - Vay</option>
+                       <option value="MB - Thẻ">MB - Thẻ</option>
+                       <option value="MB - Miniapp">MB - Miniapp</option>
+                       <option value="MB - Partnership">MB - Partnership</option>
+                       <option value="MB - Sản phẩm đầu tư">MB - Sản phẩm đầu tư</option>
+                       <option value="MB - Kiều hối">MB - Kiều hối</option>
+                       <option value="MB - Thiện nguyện">MB - Thiện nguyện</option>
+                       <option value="MB - Referral">MB - Referral</option>
+                       <option value="MB - Subscription">MB - Subscription</option>
+                       <option value="MB - KHCN Priority">MB - KHCN Priority</option>
+                       <option value="Công ty TV - MIC">Công ty TV - MIC</option>
+                       <option value="Công ty TV - MBAL">Công ty TV - MBAL</option>
+                       <option value="Công ty TV - Mcredit">Công ty TV - Mcredit</option>
+                       <option value="Công ty TV - MB Capital">Công ty TV - MB Capital</option>
+                       <option value="Công ty TV - MBS">Công ty TV - MBS</option>
+                       <option value="Đối tác - Digi Wealth">Đối tác - Digi Wealth</option>
+                       <option value="other">Khác (vui lòng ghi rõ)</option>
+                   </select>
+                   <input type="text" id="productUnit_other" name="productUnit_other" class="form-input mt-2 hidden w-full rounded-md shadow-sm" placeholder="Nhập tên sản phẩm khác">
+                   <p id="productUnit-error" class="error-message">Vui lòng chọn sản phẩm hoặc điền vào ô 'Khác'.</p>
+               </div>
+
+               <div class="question-card" id="card-keyOrder">
+                   <label for="keyOrder" class="block text-gray-800 font-semibold">6. Key_order <span class="text-red-500">*</span></label>
+                   <p class="form-description mb-3">Truy cập <a href="https://script.google.com/macros/s/AKfycbyejw04TUgRp1Z9BRk_hK0hFr0A2-levReHQuqWeOoOjfUgAc8MX6-MCEV3YQ4d70kr/exec" target="_blank" class="text-blue-600 font-semibold hover:underline">LINK NÀY</a> để lấy key_order.</p>
+                   <input type="text" id="keyOrder" name="keyOrder" placeholder="Dán mã Key_order lấy từ link ở trên" class="form-input mt-3 block w-full rounded-md shadow-sm" required>
+                   <p id="keyOrder-error" class="error-message">Vui lòng nhập Key_order.</p>
+               </div>
+
+               <div class="question-card" id="card-sdpCode">
+                   <label for="sdpCode" class="block text-gray-800 font-semibold">7. Mã SDP order Khối dữ liệu <span class="text-red-500">*</span></label>
+                   <p class="form-description mb-3">Sử dụng mã Key_order đã gen ở câu hỏi trên để order KDL trên dichvunoibo. Sau khi có SDP thì điền vào đây. Vui lòng điền đúng SDP đi theo Key_order trước đó.</p>
+                   <input type="text" id="sdpCode" name="sdpCode" inputmode="numeric" placeholder="Chỉ nhập số, VD: 123456" class="form-input mt-3 block w-full rounded-md shadow-sm" required>
+                   <p id="sdpCode-error" class="error-message">Vui lòng nhập Mã SDP dạng số</p>
+               </div>
+
+               <!-- Câu 8: giá trị đã khoá từ Bước 0 -->
+               <div class="question-card" id="card-customerSegment">
+                   <label for="customerSegment" class="block text-gray-800 font-semibold">8. Phân khúc khách hàng cần quảng cáo <span class="text-red-500">*</span></label>
+                   <p class="form-description mb-3">Đã chọn ở bước trước, không chỉnh sửa tại đây.</p>
+                   <input type="text" id="customerSegment" name="customerSegment" readonly class="form-input block w-full rounded-md shadow-sm bg-gray-100 cursor-not-allowed" required>
+                   <button type="button" class="change-selection mt-2 text-sm text-blue-600 font-semibold hover:underline">Đổi phân khúc / ngày</button>
+                   <p id="customerSegment-error" class="error-message">Vui lòng chọn phân khúc khách hàng.</p>
+               </div>
+
+               <div class="question-card" id="card-adChannel">
+                   <label class="block text-gray-800 font-semibold">9. Kênh quảng cáo <span class="text-red-500">*</span></label>
+                    <div class="mt-4 space-y-3">
+                       <label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer">
+                           <input type="radio" id="adChannel_push" name="adChannel" value="Push" class="focus:ring-blue-500 h-4 w-4 text-blue-600 border-gray-300" required>
+                           <span class="ml-3 text-gray-700">Push</span>
+                       </label>
+                       <label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer">
+                           <input type="radio" id="adChannel_popup" name="adChannel" value="Popup" class="focus:ring-blue-500 h-4 w-4 text-blue-600 border-gray-300" required>
+                           <span class="ml-3 text-gray-700">Popup</span>
+                       </label>
+                       <label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer">
+                           <input type="radio" id="adChannel_both" name="adChannel" value="Push + Popup" class="focus:ring-blue-500 h-4 w-4 text-blue-600 border-gray-300" required>
+                           <span class="ml-3 text-gray-700">Push + Popup</span>
+                       </label>
+                   </div>
+                    <p id="adChannel-error" class="error-message">Vui lòng chọn kênh quảng cáo.</p>
+               </div>
+
+               <!-- Câu 10: giá trị đã khoá từ Bước 0 -->
+               <div class="question-card" id="card-sendDate">
+                   <label for="sendDate" class="block text-gray-800 font-semibold">10. Ngày muốn gửi tin <span class="text-red-500">*</span></label>
+                   <p class="form-description mb-3">Đã chọn ở bước trước, không chỉnh sửa tại đây. <span id="sendDate-display" class="font-semibold text-gray-800"></span></p>
+                   <input type="text" id="sendDate" name="sendDate" readonly class="form-input block w-full rounded-md shadow-sm bg-gray-100 cursor-not-allowed" required>
+                   <button type="button" class="change-selection mt-2 text-sm text-blue-600 font-semibold hover:underline">Đổi phân khúc / ngày</button>
+                   <p id="sendDate-error" class="error-message">Vui lòng chọn ngày gửi tin.</p>
+               </div>
+
+               <div class="question-card" id="card-sendTime">
+                   <label class="block text-gray-800 font-semibold">11. Thời gian muốn gửi tin <span class="text-red-500">*</span></label>
+                    <p class="form-description mb-3">CHECK KỸ LỊCH PUSH HIỆN CÓ TRƯỚC KHI ĐĂNG KÝ.</p>
+                    <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                       <label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer">
+                           <input type="radio" id="sendTime_sang" name="sendTime" value="Sáng" class="focus:ring-blue-500 h-4 w-4 text-blue-600 border-gray-300" required>
+                           <span class="ml-3 text-gray-700">Sáng</span>
+                       </label>
+                       <label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer">
+                           <input type="radio" id="sendTime_chieu" name="sendTime" value="Chiều" class="focus:ring-blue-500 h-4 w-4 text-blue-600 border-gray-300" required>
+                           <span class="ml-3 text-gray-700">Chiều</span>
+                       </label>
+                   </div>
+                   <p id="sendTime-error" class="error-message">Vui lòng chọn thời gian gửi tin.</p>
+               </div>
+
+               <div class="question-card" id="card-customerSet">
+                   <label for="customerSet" class="block text-gray-800 font-semibold">12. Tập khách hàng muốn gửi tới <span class="text-red-500">*</span></label>
+                   <div class="form-description mt-2 space-y-1 bg-gray-50 p-3 rounded-md border">
+                       <p>Ghi rõ Số lượng Khách hàng từ ticket của KDL trả ra kèm theo rule segment. <br><i>Ví dụ: 300K KH - quan hệ MB > 3M, trong 3M gần nhất có cashin >20tr hoặc cashout > 10tr</i></p>
+                   </div>
+                   <textarea id="customerSet" name="customerSet" rows="4" class="form-input mt-3 block w-full rounded-md shadow-sm" required></textarea>
+                   <p id="customerSet-error" class="error-message">Vui lòng mô tả tập khách hàng.</p>
+               </div>
+           </div>
+
+           <div id="session-2" class="hidden space-y-6">
+               <div class="pt-4 border-t">
+                   <p class="step-label">Bước 3 trên 3 – Nội dung truyền thông</p>
+                   <h2 class="text-xl font-bold text-gray-900">Gửi Push notification</h2>
+               </div>
+               <div class="question-card" id="card-pushTitle_s2">
+                    <label for="pushTitle_s2" class="block text-gray-800 font-semibold">13. Nội dung push - Tiêu đề <span class="text-red-500">*</span></label>
+                    <p class="form-description mb-3">Tối đa 60 ký tự. Không viết CAPSLOCK.</p>
+                    <input type="text" id="pushTitle_s2" name="pushTitle_s2" maxlength="60" class="form-input block w-full rounded-md shadow-sm" required>
+                    <p class="char-counter"><span data-counter-for="pushTitle_s2">0</span>/60</p>
+                    <p id="pushTitle_s2-error" class="error-message">Vui lòng nhập tiêu đề (tối đa 60 ký tự).</p>
+               </div>
+               <div class="question-card" id="card-pushContent_s2">
+                    <label for="pushContent_s2" class="block text-gray-800 font-semibold">14. Nội dung push - Nội dung rút gọn <span class="text-red-500">*</span></label>
+                    <p class="form-description mb-3">Tối đa 250 ký tự. Để lưu tin, cần có từ khoá "xem thêm ngay bên dưới".</p>
+                    <textarea id="pushContent_s2" name="pushContent_s2" rows="4" maxlength="250" class="form-input block w-full rounded-md shadow-sm" required></textarea>
+                    <p class="char-counter"><span data-counter-for="pushContent_s2">0</span>/250</p>
+                    <p id="pushContent_s2-error" class="error-message">Vui lòng nhập nội dung (tối đa 250 ký tự).</p>
+               </div>
+               <div class="question-card" id="card-pushLink_s2">
+                    <label for="pushLink_s2" class="block text-gray-800 font-semibold">15. Link đích đến của push <span class="text-red-500">*</span></label>
+                    <p class="form-description mb-3">Link bài viết hoặc deeplink chức năng</p>
+                    <input type="text" id="pushLink_s2" name="pushLink_s2" placeholder="https://... hoặc deeplink chức năng" class="form-input block w-full rounded-md shadow-sm" required>
+                    <p id="pushLink_s2-error" class="error-message">Vui lòng nhập link đích.</p>
+               </div>
+               <div class="question-card" id="card-imageLink_s2">
+                 <label for="imageLink_s2" class="block text-gray-800 font-semibold">Link ảnh</label>
+                 <p class="form-description mb-3">Nếu không có ảnh, vui lòng gửi cho đầu mối Retention qua email trước ngày đẩy tin 3 ngày. Retention sẽ không chịu trách nhiệm nếu đơn vị kinh doanh không gửi chất liệu để truyền thông.</p>
+                 <input type="text" id="imageLink_s2" name="imageLink_s2" placeholder="https://..." class="form-input block w-full rounded-md shadow-sm">
+               </div>
+               <div class="mt-8 flex flex-col-reverse sm:flex-row gap-3">
+                   <button type="button" id="back-to-session1-s2" class="w-full bg-gray-200 text-gray-800 font-semibold py-3 px-4 rounded-lg hover:bg-gray-300 transition-all">Quay lại</button>
+                   <button type="submit" class="w-full bg-blue-600 text-white font-semibold py-3 px-4 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all shadow-lg hover:shadow-xl">Gửi đăng ký</button>
+               </div>
+           </div>
+
+           <div id="session-3" class="hidden space-y-6">
+                <div class="pt-4 border-t">
+                   <p class="step-label">Bước 3 trên 3 – Nội dung truyền thông</p>
+                   <h2 class="text-xl font-bold text-gray-900">Gửi Popup</h2>
+               </div>
+               <div class="question-card" id="card-popupContent_s3">
+                   <label for="popupContent_s3" class="block text-gray-800 font-semibold">16. Nội dung popup <span class="text-red-500">*</span></label>
+                   <textarea id="popupContent_s3" name="popupContent_s3" rows="4" class="form-input mt-3 block w-full rounded-md shadow-sm" required></textarea>
+                   <p id="popupContent_s3-error" class="error-message">Vui lòng nhập nội dung popup.</p>
+               </div>
+               <div class="question-card" id="card-popupLink_s3">
+                    <label for="popupLink_s3" class="block text-gray-800 font-semibold">17. Link đích đến của Popup <span class="text-red-500">*</span></label>
+                    <p class="form-description mb-3">Link đích đến sau khi click vào nút trên popup.</p>
+                    <input type="text" id="popupLink_s3" name="popupLink_s3" placeholder="https://... hoặc deeplink chức năng" class="form-input block w-full rounded-md shadow-sm" required>
+                    <p id="popupLink_s3-error" class="error-message">Vui lòng nhập link đích.</p>
+               </div>
+               <div class="question-card" id="card-popupFrequency_s3">
+                   <label for="popupFrequency_s3" class="block text-gray-800 font-semibold">18. Tần suất hiển thị Popup <span class="text-red-500">*</span></label>
+                   <p class="form-description mb-3">Nêu rõ tần suất: 1 lần duy nhất, hoặc hiển thị lại,...</p>
+                   <select id="popupFrequency_s3" name="popupFrequency_s3" class="form-input block w-full rounded-md shadow-sm" required>
+                       <option value="" disabled selected>-- Chọn tần suất --</option>
+                       <option value="1 lần duy nhất">1 lần duy nhất</option>
+                       <option value="other">Khác (ghi rõ)</option>
+                   </select>
+                   <input type="text" id="popupFrequency_s3_other" name="popupFrequency_other_s3" class="form-input mt-2 hidden w-full rounded-md shadow-sm" placeholder="Nhập tần suất khác">
+                   <p id="popupFrequency_s3-error" class="error-message">Vui lòng chọn hoặc nhập tần suất.</p>
+               </div>
+               <div class="question-card" id="card-popupEndDate_s3">
+                   <label for="popupEndDate_s3" class="block text-gray-800 font-semibold">19. Thời gian kết thúc Popup <span class="text-red-500">*</span></label>
+                   <input type="date" id="popupEndDate_s3" name="popupEndDate_s3" class="form-input mt-3 block w-full rounded-md shadow-sm" required>
+                   <p id="popupEndDate_s3-error" class="error-message">Vui lòng chọn ngày kết thúc (bắt đầu từ 4 ngày tới).</p>
+               </div>
+                <div class="question-card" id="card-popupFormat_s3">
+                   <label class="block text-gray-800 font-semibold">20. Định dạng popup <span class="text-red-500">*</span></label>
+                    <div class="mt-4 space-y-3">
+                       <label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" id="popupFormat_s3_half" name="popupFormat_s3" value="Half-screen: 900 x 1200" class="h-4 w-4 text-blue-600" required><span class="ml-3">Half-screen: 900 x 1200</span></label>
+                       <label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" id="popupFormat_s3_sticky" name="popupFormat_s3" value="Sticky: 1200 x 400" class="h-4 w-4 text-blue-600"><span class="ml-3">Sticky: 1200 x 400</span></label>
+                       <label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" id="popupFormat_s3_floating" name="popupFormat_s3" value="Floating icon bóc nền: 500 x 500" class="h-4 w-4 text-blue-600"><span class="ml-3">Floating icon bóc nền: 500 x 500</span></label>
+                    </div>
+                   <p id="popupFormat_s3-error" class="error-message">Vui lòng chọn định dạng popup.</p>
+               </div>
+               <div class="question-card" id="card-popupLocation_s3">
+                   <label for="popupLocation_s3" class="block text-gray-800 font-semibold">21. Địa điểm hiển thị của Popup <span class="text-red-500">*</span></label>
+                   <p class="form-description mb-3">Hiển thị ở màn hình home/chuyển tiền sẽ ngừng áp dụng.</p>
+                   <select id="popupLocation_s3" name="popupLocation_s3" class="form-input block w-full rounded-md shadow-sm" required>
+                       <option value="" disabled selected>-- Chọn địa điểm --</option>
+                       <option value="Chuyển tiền thành công - CHỈ ÁP DỤNG CHO STICKY/FLOATING ICON">Chuyển tiền thành công - CHỈ ÁP DỤNG CHO STICKY/FLOATING ICON</option>
+                       <option value="Menu Thanh toán">Menu Thanh toán</option>
+                       <option value="Menu Nạp điện thoại">Menu Nạp điện thoại</option>
+                       <option value="Menu Tiền gửi và đầu tư">Menu Tiền gửi và đầu tư</option>
+                       <option value="Menu Vay">Menu Vay</option>
+                       <option value="Menu Thẻ">Menu Thẻ</option>
+                       <option value="other">Khác (ghi rõ)</option>
+                   </select>
+                    <input type="text" id="popupLocation_s3_other" name="popupLocation_other_s3" class="form-input mt-2 hidden w-full rounded-md shadow-sm" placeholder="Nhập địa điểm khác">
+                    <p id="popupLocation_s3-error" class="error-message">Vui lòng chọn hoặc nhập địa điểm.</p>
+               </div>
+               <div class="question-card" id="card-imageLink_s3">
+                 <label for="imageLink_s3" class="block text-gray-800 font-semibold">Link ảnh</label>
+                 <p class="form-description mb-3">Nếu không có ảnh, vui lòng gửi cho đầu mối Retention qua email trước ngày đẩy tin 3 ngày. Retention sẽ không chịu trách nhiệm nếu đơn vị kinh doanh không gửi chất liệu để truyền thông.</p>
+                 <input type="text" id="imageLink_s3" name="imageLink_s3" placeholder="https://..." class="form-input block w-full rounded-md shadow-sm">
+               </div>
+                <div class="info-box-popup mt-6 p-4 bg-sky-50 border-l-4 border-sky-500 text-sky-900 rounded-r-lg">
+                   <h4 class="font-bold">Thông tin tham khảo về định dạng Popup</h4>
+                   <p class="text-sm mt-2"><strong>Popup có 3 định dạng: Half-screen, Sticky và Floating icon</strong></p>
+                   <p class="text-sm mt-2"><strong>- Half-screen:</strong> 900 x 1200, nội dung cách lề 2 bên 70px, cách đáy 200px (dành cho nút). Trải nghiệm KH sẽ bị gián đoạn vì buộc phải tắt Popup đi mới có thể thao tác tiếp.</p>
+                   <p class="text-sm mt-2"><strong>- Sticky:</strong> 1200 x 400, dạng ngang, có thể sticky ở trên hoặc dưới. Trải nghiệm KH có thể vẫn có thể tiếp tục thao tác tại phần còn lại của App mà không bị sticky làm ảnh hưởng. Sticky chỉ biến mất khi KH click vào, hoặc tắt X, thoát App.</p>
+                   <p class="text-sm mt-2"><strong>- Floating icon bóc nền:</strong> 500 x500: Đặt dạng hình icon, treo ở 4 góc diện tích nho nhỏ. Tương tự như Sticky chỉ biến mất khi KH click vào, hoặc tắt X, thoát App.</p>
+                   <p class="text-sm mt-2"><strong>Yêu cầu:</strong> Dung lượng ảnh &lt;= 150kb, không bo góc, không vẽ nút X/nút bấm.</p>
+                    <p class="text-sm mt-2"><strong>Gửi file ảnh tới:</strong> Nhungbl@mbbank.com.vn, ducna7@mbbank.com.vn (cc Hungdn1@mbbank.com.vn)</p>
+                   <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                       <div><img src="https://i.ibb.co/fYpL08WH/unnamed.png" alt="Ví dụ Half-screen" class="w-full h-auto rounded-md shadow-md border"><p class="text-center text-xs mt-1">Half-screen</p></div>
+                       <div><img src="https://i.imgur.com/E370tmk.png" alt="Ví dụ Sticky" class="w-full h-auto rounded-md shadow-md border"><p class="text-center text-xs mt-1">Sticky</p></div>
+                       <div><img src="https://i.imgur.com/0Aaqg7g.png" alt="Ví dụ Floating Icon" class="w-full h-auto rounded-md shadow-md border"><p class="text-center text-xs mt-1">Floating Icon</p></div>
+                   </div>
+               </div>
+               <div class="mt-8 flex flex-col-reverse sm:flex-row gap-3">
+                   <button type="button" id="back-to-session1-s3" class="w-full bg-gray-200 text-gray-800 font-semibold py-3 px-4 rounded-lg hover:bg-gray-300 transition-all">Quay lại</button>
+                   <button type="submit" class="w-full bg-blue-600 text-white font-semibold py-3 px-4 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all shadow-lg hover:shadow-xl">Gửi đăng ký</button>
+               </div>
+           </div>
+
+           <div id="session-4" class="hidden space-y-6">
+                <div class="pt-4 border-t">
+                   <p class="step-label">Bước 3 trên 3 – Nội dung truyền thông</p>
+                   <h2 class="text-xl font-bold text-gray-900">Gửi Push notification + Popup</h2>
+               </div>
+               <div class="question-card" id="card-pushTitle_s4">
+                    <label for="pushTitle_s4" class="block text-gray-800 font-semibold">22. Nội dung push - Tiêu đề <span class="text-red-500">*</span></label>
+                    <p class="form-description mb-3">Tối đa 60 ký tự.</p>
+                    <input type="text" id="pushTitle_s4" name="pushTitle_s4" maxlength="60" class="form-input block w-full rounded-md shadow-sm" required>
+                    <p class="char-counter"><span data-counter-for="pushTitle_s4">0</span>/60</p>
+                    <p id="pushTitle_s4-error" class="error-message">Vui lòng nhập tiêu đề (tối đa 60 ký tự).</p>
+               </div>
+               <div class="question-card" id="card-pushContent_s4">
+                    <label for="pushContent_s4" class="block text-gray-800 font-semibold">23. Nội dung push - Nội dung rút gọn <span class="text-red-500">*</span></label>
+                    <p class="form-description mb-3">Tối đa 250 ký tự.</p>
+                    <textarea id="pushContent_s4" name="pushContent_s4" rows="4" maxlength="250" class="form-input block w-full rounded-md shadow-sm" required></textarea>
+                    <p class="char-counter"><span data-counter-for="pushContent_s4">0</span>/250</p>
+                    <p id="pushContent_s4-error" class="error-message">Vui lòng nhập nội dung (tối đa 250 ký tự).</p>
+               </div>
+                <div class="question-card" id="card-link_s4">
+                    <label for="link_s4" class="block text-gray-800 font-semibold">24. Link đích đến của push/popup <span class="text-red-500">*</span></label>
+                    <input type="text" id="link_s4" name="link_s4" placeholder="https://... hoặc deeplink chức năng" class="form-input mt-3 block w-full rounded-md shadow-sm" required>
+                    <p id="link_s4-error" class="error-message">Vui lòng nhập link đích.</p>
+               </div>
+                <div class="question-card" id="card-popupFrequency_s4">
+                   <label for="popupFrequency_s4" class="block text-gray-800 font-semibold">25. Tần suất hiển thị Popup <span class="text-red-500">*</span></label>
+                   <select id="popupFrequency_s4" name="popupFrequency_s4" class="form-input mt-3 block w-full rounded-md shadow-sm" required>
+                       <option value="" disabled selected>-- Chọn tần suất --</option>
+                       <option value="1 lần duy nhất">1 lần duy nhất</option>
+                       <option value="other">Khác (ghi rõ)</option>
+                   </select>
+                   <input type="text" id="popupFrequency_s4_other" name="popupFrequency_other_s4" class="form-input mt-2 hidden w-full rounded-md shadow-sm" placeholder="Nhập tần suất khác">
+                   <p id="popupFrequency_s4-error" class="error-message">Vui lòng chọn hoặc nhập tần suất.</p>
+               </div>
+               <div class="question-card" id="card-popupEndDate_s4">
+                   <label for="popupEndDate_s4" class="block text-gray-800 font-semibold">26. Thời gian kết thúc Popup <span class="text-red-500">*</span></label>
+                   <input type="date" id="popupEndDate_s4" name="popupEndDate_s4" class="form-input mt-3 block w-full rounded-md shadow-sm" required>
+                    <p id="popupEndDate_s4-error" class="error-message">Vui lòng chọn ngày kết thúc (bắt đầu từ 4 ngày tới).</p>
+               </div>
+               <div class="question-card" id="card-popupFormat_s4">
+                   <label class="block text-gray-800 font-semibold">27. Định dạng popup <span class="text-red-500">*</span></label>
+                    <div class="mt-4 space-y-3">
+                       <label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" id="popupFormat_s4_half" name="popupFormat_s4" value="Half-screen: 900 x 1200" class="h-4 w-4 text-blue-600" required><span class="ml-3">Half-screen: 900 x 1200</span></label>
+                       <label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" id="popupFormat_s4_sticky" name="popupFormat_s4" value="Sticky: 1200 x 400" class="h-4 w-4 text-blue-600"><span class="ml-3">Sticky: 1200 x 400</span></label>
+                       <label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" id="popupFormat_s4_floating" name="popupFormat_s4" value="Floating icon bóc nền: 500 x 500" class="h-4 w-4 text-blue-600"><span class="ml-3">Floating icon bóc nền: 500 x 500</span></label>
+                    </div>
+                   <p id="popupFormat_s4-error" class="error-message">Vui lòng chọn định dạng popup.</p>
+               </div>
+               <div class="question-card" id="card-popupLocation_s4">
+                   <label for="popupLocation_s4" class="block text-gray-800 font-semibold">28. Địa điểm hiển thị của Popup <span class="text-red-500">*</span></label>
+                   <select id="popupLocation_s4" name="popupLocation_s4" class="form-input mt-3 block w-full rounded-md shadow-sm" required>
+                       <option value="" disabled selected>-- Chọn địa điểm --</option>
+                       <option value="Chuyển tiền thành công - CHỈ ÁP DỤNG CHO STICKY/FLOATING ICON">Chuyển tiền thành công - CHỈ ÁP DỤNG CHO STICKY/FLOATING ICON</option>
+                       <option value="Menu Thanh toán">Menu Thanh toán</option>
+                       <option value="Menu Nạp điện thoại">Menu Nạp điện thoại</option>
+                       <option value="Menu Tiền gửi và đầu tư">Menu Tiền gửi và đầu tư</option>
+                       <option value="Menu Vay">Menu Vay</option>
+                       <option value="Menu Thẻ">Menu Thẻ</option>
+                       <option value="other">Khác (ghi rõ)</option>
+                   </select>
+                    <input type="text" id="popupLocation_s4_other" name="popupLocation_other_s4" class="form-input mt-2 hidden w-full rounded-md shadow-sm" placeholder="Nhập địa điểm khác">
+                   <p id="popupLocation_s4-error" class="error-message">Vui lòng chọn hoặc nhập địa điểm.</p>
+               </div>
+               <div class="question-card" id="card-imageLink_s4">
+                 <label for="imageLink_s4" class="block text-gray-800 font-semibold">Link ảnh</label>
+                 <p class="form-description mb-3">Nếu không có ảnh, vui lòng gửi cho đầu mối Retention qua email trước ngày đẩy tin 3 ngày. Retention sẽ không chịu trách nhiệm nếu đơn vị kinh doanh không gửi chất liệu để truyền thông.</p>
+                 <input type="text" id="imageLink_s4" name="imageLink_s4" placeholder="https://..." class="form-input block w-full rounded-md shadow-sm">
+               </div>
+               <div class="info-box-popup mt-6 p-4 bg-sky-50 border-l-4 border-sky-500 text-sky-900 rounded-r-lg">
+                   <h4 class="font-bold">Thông tin tham khảo về định dạng Popup</h4>
+                   <p class="text-sm mt-2"><strong>Popup có 3 định dạng: Half-screen, Sticky và Floating icon</strong></p>
+                   <p class="text-sm mt-2"><strong>- Half-screen:</strong> 900 x 1200, nội dung cách lề 2 bên 70px, cách đáy 200px (dành cho nút). Trải nghiệm KH sẽ bị gián đoạn vì buộc phải tắt Popup đi mới có thể thao tác tiếp.</p>
+                   <p class="text-sm mt-2"><strong>- Sticky:</strong> 1200 x 400, dạng ngang, có thể sticky ở trên hoặc dưới. Trải nghiệm KH có thể vẫn có thể tiếp tục thao tác tại phần còn lại của App mà không bị sticky làm ảnh hưởng. Sticky chỉ biến mất khi KH click vào, hoặc tắt X, thoát App.</p>
+                   <p class="text-sm mt-2"><strong>- Floating icon bóc nền:</strong> 500 x500: Đặt dạng hình icon, treo ở 4 góc diện tích nho nhỏ. Tương tự như Sticky chỉ biến mất khi KH click vào, hoặc tắt X, thoát App.</p>
+                   <p class="text-sm mt-2"><strong>Yêu cầu:</strong> Dung lượng ảnh &lt;= 150kb, không bo góc, không vẽ nút X/nút bấm.</p>
+                    <p class="text-sm mt-2"><strong>Gửi file ảnh tới:</strong> Nhungbl@mbbank.com.vn, ducna7@mbbank.com.vn (cc Hungdn1@mbbank.com.vn)</p>
+                   <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                       <div><img src="https://i.ibb.co/fYpL08WH/unnamed.png" alt="Ví dụ Half-screen" class="w-full h-auto rounded-md shadow-md border"><p class="text-center text-xs mt-1">Half-screen</p></div>
+                       <div><img src="https://i.imgur.com/E370tmk.png" alt="Ví dụ Sticky" class="w-full h-auto rounded-md shadow-md border"><p class="text-center text-xs mt-1">Sticky</p></div>
+                       <div><img src="https://i.imgur.com/0Aaqg7g.png" alt="Ví dụ Floating Icon" class="w-full h-auto rounded-md shadow-md border"><p class="text-center text-xs mt-1">Floating Icon</p></div>
+                   </div>
+               </div>
+               <div class="mt-8 flex flex-col-reverse sm:flex-row gap-3">
+                   <button type="button" id="back-to-session1-s4" class="w-full bg-gray-200 text-gray-800 font-semibold py-3 px-4 rounded-lg hover:bg-gray-300 transition-all">Quay lại</button>
+                   <button type="submit" class="w-full bg-blue-600 text-white font-semibold py-3 px-4 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all shadow-lg hover:shadow-xl">Gửi đăng ký</button>
+               </div>
+           </div>
+
+           <div id="navigation-buttons" class="hidden">
+               <button type="button" id="next-button" class="w-full bg-blue-600 text-white font-semibold py-3 px-4 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all shadow-lg hover:shadow-xl">Tiếp tục</button>
+           </div>
+       </form>
+   </div>
+
+   <div id="loading-popup" class="popup-overlay"><div class="popup-content"><svg class="animate-spin h-10 w-10 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><p class="text-lg font-medium">Yêu cầu của bạn đang được gửi đi...</p></div></div>
+   <div id="success-popup" class="popup-overlay"><div class="popup-content"><svg class="h-16 w-16 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><p class="text-lg font-medium">Yêu cầu của bạn đã gửi thành công!</p><button id="close-success-popup" class="mt-4 bg-green-600 text-white font-semibold py-2 px-8 rounded-lg">Đóng</button></div></div>
+   <div id="error-popup" class="popup-overlay"><div class="popup-content"><svg class="h-16 w-16 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><p class="text-lg font-medium">Gặp lỗi trong quá trình gửi đăng ký</p><p id="error-message-text" class="text-sm text-gray-600">Vui lòng thử lại.</p><button id="close-error-popup" class="mt-4 bg-red-600 text-white font-semibold py-2 px-8 rounded-lg">Đóng</button></div></div>
+
+   <!-- ===== CẤU HÌNH + CẦU NỐI API (THAY CHO google.script.run) ===== -->
+   <script>
+     window.LOCK_DAYS = [6, 0];           // T7, CN (trước đây Apps Script chèn từ Token.gs)
+     window.API_BASE = '/api';            // Cloudflare Function proxy -> Apps Script
+
+     // Gọi hành động đọc (GET): getSlotCounts, checkToken, getLockConfig
+     window.gasGet = function (action, params) {
+       var q = new URLSearchParams(Object.assign({ action: action }, params || {})).toString();
+       return fetch(window.API_BASE + '?' + q, { method: 'GET' })
+         .then(function (r) { return r.json(); });
+     };
+     // Gọi hành động ghi (POST): submit
+     window.gasPost = function (payload) {
+       return fetch(window.API_BASE, {
+         method: 'POST',
+         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+         body: JSON.stringify(payload)
+       }).then(function (r) { return r.json(); });
+     };
+   </script>
+
+   <!-- ===== (từ WelcomePopup.html) POPUP LƯU Ý + POPUP KHOÁ ===== -->
+   <div id="welcomePopup" class="welcome-modal-overlay">
+     <div class="bg-white w-[92%] max-w-2xl rounded-2xl shadow-2xl overflow-hidden" style="animation: fadeIn 0.3s ease-out; max-height: 92vh; display: flex; flex-direction: column;">
+       <div class="bg-gradient-to-r from-blue-700 to-blue-500 px-6 py-5 flex items-center gap-4">
+         <div class="flex-shrink-0 w-12 h-12 rounded-full bg-white/20 flex items-center justify-center">
+           <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+             <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+           </svg>
+         </div>
+         <div>
+           <p class="text-blue-100 text-xs font-semibold uppercase tracking-wider">Đăng ký quảng cáo trên App MBBank</p>
+           <h2 class="text-white text-xl md:text-2xl font-bold leading-tight">Lưu ý quan trọng trước khi đăng ký</h2>
+         </div>
+       </div>
+       <div class="px-6 py-5 overflow-y-auto text-left text-sm text-gray-700 space-y-5">
+         <div id="fridayNotice" class="bg-orange-50 border-l-4 border-orange-400 rounded-r-lg p-4" style="display:none;">
+           <p class="leading-relaxed">Hôm nay là <strong>thứ 6</strong>: form vẫn mở nhưng chỉ được chọn ngày gửi tin từ <strong>thứ 3 tuần sau</strong> trở đi. Các ngày sớm hơn sẽ bị khoá trên lịch.</p>
+         </div>
+         <div class="bg-amber-50 border-l-4 border-amber-400 rounded-r-lg p-4">
+           <p class="leading-relaxed">Từ ngày <strong>01/07/2025</strong>, căn cứ Thông báo số <strong>22052192/TB-NHS</strong> về Quy trình phối hợp triển khai CTKD, truyền thông cho KHCN, Retention <strong>không nhận dữ liệu từ file</strong> mà chỉ nhận trực tiếp từ Khối Dữ liệu qua luồng đăng ký ticket DVNB.</p>
+         </div>
+         <div>
+           <p class="font-semibold text-gray-900 mb-3">Quy trình 3 bước trước khi đăng ký push lẻ</p>
+           <ol class="space-y-3">
+             <li class="flex gap-3">
+               <span class="flex-shrink-0 w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+               <div>
+                 <p class="font-semibold text-gray-900">Lấy mã Key_Order</p>
+                 <p class="text-gray-600">Truy cập <a href="https://script.google.com/macros/s/AKfycbyejw04TUgRp1Z9BRk_hK0hFr0A2-levReHQuqWeOoOjfUgAc8MX6-MCEV3YQ4d70kr/exec" target="_blank" class="text-blue-600 font-semibold underline hover:text-blue-800">công cụ lấy Key_Order</a> để tạo mã.</p>
+               </div>
+             </li>
+             <li class="flex gap-3">
+               <span class="flex-shrink-0 w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+               <div>
+                 <p class="font-semibold text-gray-900">Tạo ticket trên dichvunoibo</p>
+                 <p class="text-gray-600">Dùng Key_Order để khởi tạo ticket với Khối Dữ liệu và nhận <strong>mã SDP</strong>.</p>
+               </div>
+             </li>
+             <li class="flex gap-3">
+               <span class="flex-shrink-0 w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+               <div>
+                 <p class="font-semibold text-gray-900">Điền form đăng ký</p>
+                 <p class="text-gray-600">Nhập Key_Order và mã SDP vào form, không cần chờ dữ liệu trả về.</p>
+               </div>
+             </li>
+           </ol>
+         </div>
+         <div class="flex items-start gap-2 bg-gray-50 border border-gray-200 rounded-lg p-3 text-xs text-gray-600">
+           <svg class="w-4 h-4 text-blue-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+             <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+           </svg>
+           <p>Vui lòng kiểm tra kỹ lịch push hiện có trước khi đăng ký. Yêu cầu chỉ được triển khai sau khi CBQL phân khúc phê duyệt.</p>
+         </div>
+       </div>
+       <div class="px-6 py-4 bg-gray-50 border-t border-gray-200">
+         <button id="welcomeContinueButton" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg shadow-md transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">Tôi đã đọc và hiểu – Tiếp tục đăng ký</button>
+       </div>
+     </div>
+   </div>
+
+   <!-- POPUP KHOÁ (T7 → hết CN). Đã gỡ ảnh lh3.googleusercontent.com (domain Google) -->
+   <div id="lockPopup" class="welcome-modal-overlay" style="display:none;">
+     <div class="welcome-modal-content">
+       <h2 class="welcome-modal-title">Thông báo tạm khoá</h2>
+       <div class="welcome-modal-message">
+         <p><strong>Form đăng ký quảng cáo trên App MBBank tạm khoá thứ 7 và Chủ nhật hàng tuần.</strong></p>
+         <p class="mt-2">Form sẽ tự động mở lại vào 00:00 thứ 2. Trân trọng cảm ơn!</p>
+       </div>
+     </div>
+   </div>
+
+   <script>
+   // ===== (từ WelcomePopup.html) Hiện popup lưu ý / khoá theo thứ trong tuần =====
+   document.addEventListener('DOMContentLoaded', function() {
+     var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Ho_Chi_Minh' }));
+     var day = now.getDay();
+     var lockDays = window.LOCK_DAYS || [6, 0];
+     var isLocked = lockDays.indexOf(day) !== -1;
+     var restrictedDay = (typeof window.RESTRICTED_DAY === 'number') ? window.RESTRICTED_DAY : 5;
+     if (!isLocked && day === restrictedDay) {
+       var fridayNotice = document.getElementById('fridayNotice');
+       if (fridayNotice) fridayNotice.style.display = 'block';
+     }
+     if (isLocked) {
+       document.getElementById('welcomePopup').style.display = 'none';
+       document.getElementById('lockPopup').style.display = 'flex';
+       document.body.style.overflow = 'hidden';
+       var form = document.getElementById('survey-form');
+       var header = document.getElementById('main-header');
+       if (form) form.style.display = 'none';
+       if (header) header.style.display = 'none';
+     }
+   });
+   </script>
+
+   <!-- ===== (từ JavaScript.html) LOGIC FORM CHÍNH ===== -->
+   <script>
+   document.addEventListener('DOMContentLoaded', function () {
+       const welcomePopup = document.getElementById('welcomePopup');
+       const welcomeContinueButton = document.getElementById('welcomeContinueButton');
+       const body = document.body;
+       if (welcomePopup && welcomeContinueButton) {
+           body.style.overflow = 'hidden';
+           welcomeContinueButton.addEventListener('click', function() {
+               welcomePopup.style.display = 'none';
+               body.style.overflow = 'auto';
+           });
+       }
+
+       const form = document.getElementById('survey-form');
+       const mainHeader = document.getElementById('main-header');
+       const sessions = {
+           1: document.getElementById('session-1'),
+           2: document.getElementById('session-2'),
+           3: document.getElementById('session-3'),
+           4: document.getElementById('session-4'),
+       };
+       const navButtons = document.getElementById('navigation-buttons');
+       const nextButton = document.getElementById('next-button');
+       const loadingPopup = document.getElementById('loading-popup');
+       const successPopup = document.getElementById('success-popup');
+       const errorPopup = document.getElementById('error-popup');
+       const closeSuccessBtn = document.getElementById('close-success-popup');
+       const closeErrorBtn = document.getElementById('close-error-popup');
+       const errorMessageText = document.getElementById('error-message-text');
+
+       function showSession(sessionNumber) {
+           sessions[1].classList.add('hidden');
+           navButtons.classList.add('hidden');
+           if (mainHeader) mainHeader.classList.add('hidden');
+           if (sessions[sessionNumber]) { sessions[sessionNumber].classList.remove('hidden'); }
+           window.scrollTo(0, 0);
+       }
+       function goBackToSession1() {
+           sessions[2].classList.add('hidden');
+           sessions[3].classList.add('hidden');
+           sessions[4].classList.add('hidden');
+           sessions[1].classList.remove('hidden');
+           navButtons.classList.remove('hidden');
+           if(mainHeader) mainHeader.classList.remove('hidden');
+           window.scrollTo(0, 0);
+       }
+       function showError(fieldId) {
+           const field = document.getElementById(fieldId);
+           if (!field) return;
+           const errorId = field.type === 'radio' ? `${field.name}-error` : `${field.id}-error`;
+           const errorEl = document.getElementById(errorId);
+           const container = field.closest('.question-card');
+           if (container) { container.classList.add('input-error'); }
+           if (errorEl) { errorEl.style.display = 'block'; }
+       }
+       function hideError(fieldId) {
+           const field = document.getElementById(fieldId);
+           if (!field) return;
+           const errorId = field.type === 'radio' ? `${field.name}-error` : `${field.id}-error`;
+           const errorEl = document.getElementById(errorId);
+           const container = field.closest('.question-card');
+           if (container) { container.classList.remove('input-error'); }
+           if (errorEl) { errorEl.style.display = 'none'; }
+       }
+       function clearAllErrors() {
+           document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
+           document.querySelectorAll('.question-card.input-error').forEach(el => el.classList.remove('input-error'));
+       }
+       function getTodayVN() {
+           const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Ho_Chi_Minh' }));
+           d.setHours(0, 0, 0, 0);
+           return d;
+       }
+       function getMinValidDate() {
+           const restrictedDay = (typeof window.RESTRICTED_DAY === 'number') ? window.RESTRICTED_DAY : 5;
+           const minDate = getTodayVN();
+           minDate.setDate(minDate.getDate() + (minDate.getDay() === restrictedDay ? 4 : 3));
+           return minDate;
+       }
+       function toYmd(d) {
+           const pad = n => ('0' + n).slice(-2);
+           return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+       }
+       function validateInput(input) {
+           if (input.offsetParent === null) { return true; }
+           let isValid = true;
+           if (input.required && (!input.value || input.value.trim() === '')) {
+               isValid = false;
+           } else if (input.value) {
+                switch (input.name) {
+                   case 'email':
+                       const emailRegex = /^[^\s@]+@mbbank\.com\.vn$/i;
+                       if (!emailRegex.test(input.value)) isValid = false;
+                       break;
+                   case 'sdpCode':
+                       const numberRegex = /^\d+$/;
+                       if (!numberRegex.test(input.value)) isValid = false;
+                       break;
+                   case 'imageLink_s2':
+                   case 'imageLink_s3':
+                   case 'imageLink_s4':
+                       const urlRegex = /^(https?:\/\/[^\s]+)$/i;
+                       if (!urlRegex.test(input.value)) isValid = false;
+                       break;
+                   case 'department':
+                   case 'productUnit':
+                   case 'popupFrequency_s3':
+                   case 'popupFrequency_s4':
+                   case 'popupLocation_s3':
+                   case 'popupLocation_s4':
+                       const otherInput = document.getElementById(`${input.id}_other`);
+                       if (input.value === 'other' && (!otherInput || !otherInput.value || otherInput.value.trim() === '')) { isValid = false; }
+                       break;
+                   case 'sendDate':
+                   case 'popupEndDate_s3':
+                   case 'popupEndDate_s4':
+                       const dateValue = input.value;
+                       if (!dateValue) { isValid = false; }
+                       else {
+                           const dateParts = dateValue.split('-').map(part => parseInt(part, 10));
+                           const selectedDate = new Date(dateParts[0], dateParts[1] - 1, dateParts[2]);
+                           selectedDate.setHours(0, 0, 0, 0);
+                           if (selectedDate < getMinValidDate()) { isValid = false; }
+                       }
+                       break;
+               }
+           }
+           if (!isValid) { showError(input.id); } else { hideError(input.id); }
+           return isValid;
+       }
+       function validateSection(fieldIds) {
+           let isSectionValid = true;
+           let firstErrorElement = null;
+           clearAllErrors();
+           const radioGroups = new Set();
+           fieldIds.forEach(id => {
+               const element = document.getElementById(id);
+               if(element && element.type === 'radio') { radioGroups.add(element.name); }
+           });
+           fieldIds.forEach(id => {
+               const element = document.getElementById(id);
+               if (!element || element.offsetParent === null) return;
+               let fieldValid = true;
+               if (element.type === 'radio') {
+                   const groupName = element.name;
+                   if (!radioGroups.has(groupName)) return;
+                   if (!document.querySelector(`input[name="${groupName}"]:checked`)) {
+                       fieldValid = false; showError(id);
+                   } else { hideError(id); }
+                   radioGroups.delete(groupName);
+               } else {
+                    if (!validateInput(element)) { fieldValid = false; }
+               }
+               if (!fieldValid) {
+                   isSectionValid = false;
+                   if (!firstErrorElement) { firstErrorElement = element; }
+               }
+           });
+           if (firstErrorElement) {
+               firstErrorElement.closest('.question-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+           }
+           return isSectionValid;
+       }
+       function setMinDates() {
+           const minDateString = toYmd(getMinValidDate());
+           ['popupEndDate_s3', 'popupEndDate_s4'].forEach(id => {
+               const el = document.getElementById(id);
+               if (el) el.min = minDateString;
+           });
+       }
+       ['department', 'productUnit', 'popupFrequency_s3', 'popupFrequency_s4', 'popupLocation_s3', 'popupLocation_s4'].forEach(id => {
+           const selectElement = document.getElementById(id);
+           if (selectElement) {
+               selectElement.addEventListener('change', function() {
+                   const otherInput = document.getElementById(this.id + '_other');
+                   if (otherInput) {
+                       otherInput.classList.toggle('hidden', this.value !== 'other');
+                       otherInput.required = (this.value === 'other');
+                   }
+               });
+           }
+       });
+       nextButton.addEventListener('click', function() {
+           const session1Fields = [
+               'email', 'department', 'fullName', 'programGoal', 'productUnit', 'keyOrder', 'sdpCode',
+               'customerSegment', 'adChannel_push', 'sendDate', 'sendTime_sang', 'customerSet'
+           ];
+           if (validateSection(session1Fields)) {
+               const adChannel = document.querySelector('input[name="adChannel"]:checked').value;
+               if (adChannel === 'Push') showSession(2);
+               else if (adChannel === 'Popup') showSession(3);
+               else if (adChannel === 'Push + Popup') showSession(4);
+           }
+       });
+       document.querySelectorAll('button[id^="back-to-session1"]').forEach(button => {
+           button.addEventListener('click', goBackToSession1);
+       });
+       form.addEventListener('submit', function (e) {
+           e.preventDefault();
+           const activeSessionEl = document.querySelector('div[id^="session-"]:not(.hidden)');
+           if (!activeSessionEl) return;
+           const activeSessionId = activeSessionEl.id;
+           let fieldsToValidate = [];
+           if (activeSessionId === 'session-2') {
+               fieldsToValidate = ['pushTitle_s2', 'pushContent_s2', 'pushLink_s2', 'imageLink_s2'];
+           } else if (activeSessionId === 'session-3') {
+               fieldsToValidate = ['popupContent_s3', 'popupLink_s3', 'popupFrequency_s3', 'popupEndDate_s3', 'popupFormat_s3_half', 'popupLocation_s3', 'imageLink_s3'];
+           } else if (activeSessionId === 'session-4') {
+               fieldsToValidate = ['pushTitle_s4', 'pushContent_s4', 'link_s4', 'popupFrequency_s4', 'popupEndDate_s4', 'popupFormat_s4_half', 'popupLocation_s4', 'imageLink_s4'];
+           }
+           if (validateSection(fieldsToValidate)) {
+               loadingPopup.classList.add('active');
+               const formData = new FormData(form);
+               const dataObject = {};
+               formData.forEach((value, key) => { dataObject[key] = value; });
+
+               // ===== THAY google.script.run.processFormWithToken() BẰNG fetch qua proxy =====
+               function onOk() {
+                   loadingPopup.classList.remove('active');
+                   successPopup.classList.add('active');
+                   form.reset();
+                   clearAllErrors();
+                   Object.values(sessions).forEach((s, i) => s.classList.toggle('hidden', i !== 0));
+                   navButtons.classList.remove('hidden');
+                   if(mainHeader) mainHeader.classList.remove('hidden');
+                   document.querySelectorAll('input[id$="_other"]').forEach(input => input.classList.add('hidden'));
+               }
+               function onFail(message) {
+                   loadingPopup.classList.remove('active');
+                   errorMessageText.textContent = `Lỗi: ${message}. Vui lòng thử lại.`;
+                   errorPopup.classList.add('active');
+               }
+               window.gasPost({ action: 'submit', formData: dataObject })
+                   .then(function (response) {
+                       if (response && response.status === 'error') { onFail(response.message || 'Không ghi được dữ liệu'); return; }
+                       onOk();
+                   })
+                   .catch(function (error) { onFail(error.message); });
+           }
+       });
+       closeSuccessBtn.addEventListener('click', () => successPopup.classList.remove('active'));
+       closeErrorBtn.addEventListener('click', () => errorPopup.classList.remove('active'));
+       document.querySelectorAll('[data-counter-for]').forEach(counter => {
+           const target = document.getElementById(counter.dataset.counterFor);
+           if (!target) return;
+           const update = () => { counter.textContent = target.value.length; };
+           target.addEventListener('input', update);
+           form.addEventListener('reset', () => setTimeout(update, 0));
+           update();
+       });
+       setMinDates();
+   });
+   </script>
+
+   <!-- ===== (từ LockToken.html) TOKEN MỞ KHOÁ FORM NGÀY KHOÁ ===== -->
+   <script>
+   document.addEventListener('DOMContentLoaded', function () {
+     var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Ho_Chi_Minh' }));
+     var day = now.getDay();
+     var lockDays = window.LOCK_DAYS || [6, 0];
+     var isLocked = lockDays.indexOf(day) !== -1;
+     if (!isLocked) return;
+
+     var form = document.getElementById('survey-form');
+     var header = document.getElementById('main-header');
+     var lockPopup = document.getElementById('lockPopup');
+     var lockContent = lockPopup ? lockPopup.querySelector('.welcome-modal-content') : null;
+     if (!form || !lockContent) return;
+
+     var tokenHidden = document.createElement('input');
+     tokenHidden.type = 'hidden';
+     tokenHidden.id = 'accessToken';
+     tokenHidden.name = 'accessToken';
+     form.appendChild(tokenHidden);
+
+     var box = document.createElement('div');
+     box.className = 'w-full text-left';
+     box.innerHTML =
+       '<p class="text-sm text-gray-600 mb-2">Nếu có nhu cầu gấp, liên hệ team Retention để được cấp <strong>token dùng 1 lần</strong> và nhập bên dưới:</p>' +
+       '<input type="text" id="lockTokenInput" class="form-input block w-full rounded-md shadow-sm uppercase" placeholder="VD: MB-1A2B3C4D" autocomplete="off">' +
+       '<p id="lockTokenError" class="error-message">Token không hợp lệ.</p>' +
+       '<button type="button" id="lockTokenButton" class="welcome-modal-button">Xác nhận token</button>';
+     lockContent.appendChild(box);
+
+     var tokenInput = document.getElementById('lockTokenInput');
+     var tokenError = document.getElementById('lockTokenError');
+     var tokenButton = document.getElementById('lockTokenButton');
+
+     function showTokenError(msg) { tokenError.textContent = msg; tokenError.style.display = 'block'; }
+     function lockForm(message) {
+       lockPopup.style.display = 'flex';
+       document.body.style.overflow = 'hidden';
+       form.style.display = 'none';
+       if (header) header.style.display = 'none';
+       tokenInput.value = '';
+       tokenHidden.value = '';
+       if (message) showTokenError(message); else tokenError.style.display = 'none';
+     }
+     function unlockForm(token) {
+       tokenHidden.value = token;
+       lockPopup.style.display = 'none';
+       form.style.display = '';
+       if (header) header.style.display = '';
+       document.body.style.overflow = 'auto';
+     }
+
+     // ===== THAY google.script.run.checkToken() BẰNG fetch qua proxy =====
+     tokenButton.addEventListener('click', function () {
+       var token = tokenInput.value.trim().toUpperCase();
+       if (!token) { showTokenError('Vui lòng nhập token.'); return; }
+       tokenButton.disabled = true;
+       tokenButton.textContent = 'Đang kiểm tra...';
+       window.gasGet('checkToken', { token: token })
+         .then(function (res) {
+           tokenButton.disabled = false;
+           tokenButton.textContent = 'Xác nhận token';
+           if (res && res.valid) unlockForm(token);
+           else showTokenError((res && res.message) || 'Token không hợp lệ.');
+         })
+         .catch(function (err) {
+           tokenButton.disabled = false;
+           tokenButton.textContent = 'Xác nhận token';
+           showTokenError('Lỗi: ' + err.message);
+         });
+     });
+     tokenInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') tokenButton.click(); });
+
+     var successPopup = document.getElementById('success-popup');
+     if (successPopup) {
+       new MutationObserver(function () {
+         if (successPopup.classList.contains('active')) {
+           lockForm('Token đã được sử dụng. Muốn đăng ký thêm cần token mới.');
+         }
+       }).observe(successPopup, { attributes: true, attributeFilter: ['class'] });
+     }
+   });
+   </script>
+
+   <!-- ===== (từ Calendar.html) BƯỚC 0: CHỌN PHÂN KHÚC + NGÀY ===== -->
+   <style>
+    .slot-calendar { border: 1px solid #e5e7eb; border-radius: 0.5rem; padding: 0.75rem; background: #fff; }
+    .slot-cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
+    .slot-cal-head button { padding: 0.25rem 0.75rem; border-radius: 0.375rem; background: #f3f4f6; font-weight: 600; }
+    .slot-cal-head button:hover { background: #e5e7eb; }
+    .slot-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .slot-cal-dow { text-align: center; font-size: 0.75rem; font-weight: 600; color: #6b7280; padding: 4px 0; }
+    .slot-cal-day { border: 1px solid #e5e7eb; border-radius: 0.375rem; padding: 6px 2px; text-align: center; cursor: pointer; min-height: 52px; font-size: 0.875rem; }
+    .slot-cal-day:hover { background: #eff6ff; border-color: #93c5fd; }
+    .slot-cal-day small { display: block; font-size: 0.7rem; color: #059669; }
+    .slot-cal-day.is-disabled { background: #f9fafb; color: #d1d5db; cursor: not-allowed; }
+    .slot-cal-day.is-disabled small { color: #d1d5db; }
+    .slot-cal-day.is-full { background: #fef2f2; color: #9ca3af; cursor: not-allowed; border-color: #fecaca; }
+    .slot-cal-day.is-full small { color: #dc2626; }
+    .slot-cal-day.is-selected { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .slot-cal-day.is-selected small { color: #dbeafe; }
+    .slot-cal-empty { visibility: hidden; }
+    .slot-cal-msg { text-align: center; color: #6b7280; font-size: 0.875rem; padding: 1rem 0; }
+    .slot-cal-note { color: #b45309; background: #fffbeb; border: 1px solid #fde68a; border-radius: 0.375rem; font-size: 0.8rem; padding: 0.5rem 0.75rem; margin-bottom: 0.5rem; }
+   </style>
+   <script>
+   window.RESTRICTED_DAY = 5; // 5 = thứ 6 (chạy thật). Đổi tạm sang 4 (thứ 5) để TEST, xong nhớ trả lại 5. Phải khớp Storage.gs trên Apps Script.
+   document.addEventListener('DOMContentLoaded', function () {
+     var RESTRICTED_DAY = window.RESTRICTED_DAY;
+     var MIN_OFFSET_DAYS = 3;
+     var RESTRICTED_OFFSET_DAYS = 4;
+     var form = document.getElementById('survey-form');
+     var session0 = document.getElementById('session-0');
+     var session1 = document.getElementById('session-1');
+     var navButtons = document.getElementById('navigation-buttons');
+     var container = document.getElementById('slot-calendar');
+     var step0Next = document.getElementById('step0-next');
+     var step0Error = document.getElementById('step0-error');
+     var segmentInput = document.getElementById('customerSegment');
+     var sendDateInput = document.getElementById('sendDate');
+     var sendDateDisplay = document.getElementById('sendDate-display');
+     if (!form || !session0 || !container) return;
+
+     var state = { segment: '', counts: {}, max: 3, year: 0, month: 0, selected: '' };
+     var DOW = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+     var DOW_FULL = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+
+     function pad(n) { return ('0' + n).slice(-2); }
+     function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+     function todayVN() {
+       var d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Ho_Chi_Minh' }));
+       d.setHours(0, 0, 0, 0);
+       return d;
+     }
+     function isRestrictedDay() { return todayVN().getDay() === RESTRICTED_DAY; }
+     function minDate() {
+       var d = todayVN();
+       d.setDate(d.getDate() + (d.getDay() === RESTRICTED_DAY ? RESTRICTED_OFFSET_DAYS : MIN_OFFSET_DAYS));
+       return d;
+     }
+     function showMessage(msg) { container.innerHTML = '<p class="slot-cal-msg">' + msg + '</p>'; }
+     function showStep0Error(msg) { step0Error.textContent = msg; step0Error.style.display = 'block'; }
+     function render() {
+       var y = state.year, m = state.month;
+       var offset = (new Date(y, m, 1).getDay() + 6) % 7;
+       var daysInMonth = new Date(y, m + 1, 0).getDate();
+       var min = minDate();
+       var html = '';
+       if (isRestrictedDay()) {
+         html += '<p class="slot-cal-note">Hôm nay là <strong>' + DOW_FULL[RESTRICTED_DAY] +
+                 '</strong>: chỉ được đăng ký lịch từ <strong>' +
+                 ymd(min).split('-').reverse().join('/') + '</strong> trở đi.</p>';
+       }
+       html += '<div class="slot-cal-head">' +
+         '<button type="button" data-nav="-1">&lsaquo;</button>' +
+         '<span class="font-semibold">Tháng ' + (m + 1) + ' / ' + y + '</span>' +
+         '<button type="button" data-nav="1">&rsaquo;</button></div><div class="slot-cal-grid">';
+       DOW.forEach(function (d) { html += '<div class="slot-cal-dow">' + d + '</div>'; });
+       for (var i = 0; i < offset; i++) html += '<div class="slot-cal-day slot-cal-empty"></div>';
+       for (var d = 1; d <= daysInMonth; d++) {
+         var date = new Date(y, m, d), key = ymd(date);
+         var left = Math.max(0, state.max - (state.counts[key] || 0));
+         var cls = 'slot-cal-day', sub;
+         if (date < min) { cls += ' is-disabled'; sub = '—'; }
+         else if (left === 0) { cls += ' is-full'; sub = 'Hết slot'; }
+         else { sub = 'Còn ' + left + '/' + state.max; }
+         if (key === state.selected) cls += ' is-selected';
+         html += '<div class="' + cls + '" data-date="' + key + '">' + d + '<small>' + sub + '</small></div>';
+       }
+       container.innerHTML = html + '</div>';
+     }
+     container.addEventListener('click', function (e) {
+       var nav = e.target.closest('[data-nav]');
+       if (nav) {
+         state.month += parseInt(nav.dataset.nav, 10);
+         if (state.month < 0) { state.month = 11; state.year--; }
+         if (state.month > 11) { state.month = 0; state.year++; }
+         render(); return;
+       }
+       var cell = e.target.closest('.slot-cal-day[data-date]');
+       if (!cell || cell.classList.contains('is-disabled') || cell.classList.contains('is-full')) return;
+       state.selected = cell.dataset.date;
+       step0Error.style.display = 'none';
+       render();
+     });
+
+     // ===== THAY google.script.run.getSlotCounts() BẰNG fetch qua proxy =====
+     function loadCalendar(segment) {
+       state.segment = segment;
+       state.selected = '';
+       step0Error.style.display = 'none';
+       showMessage('Đang tải lịch ' + segment + '...');
+       window.gasGet('getSlotCounts', { segment: segment })
+         .then(function (res) {
+           if (!res || res.status !== 'success') { showMessage('Lỗi tải lịch: ' + ((res && res.message) || 'thử lại')); return; }
+           state.counts = res.counts || {};
+           state.max = res.max || 3;
+           var maxEl = document.getElementById('slot-max');
+           if (maxEl) maxEl.textContent = state.max;
+           var min = minDate();
+           state.year = min.getFullYear();
+           state.month = min.getMonth();
+           render();
+         })
+         .catch(function (err) { showMessage('Lỗi tải lịch: ' + err.message); });
+     }
+     document.querySelectorAll('input[name="segmentPick"]').forEach(function (r) {
+       r.addEventListener('change', function () { loadCalendar(this.value); });
+     });
+     function showStep0() {
+       segmentInput.value = '';
+       sendDateInput.value = '';
+       if (sendDateDisplay) sendDateDisplay.textContent = '';
+       state.selected = '';
+       state.counts = {};
+       document.querySelectorAll('input[name="segmentPick"]').forEach(function (r) { r.checked = false; });
+       showMessage('Chọn phân khúc để xem lịch.');
+       step0Error.style.display = 'none';
+       session0.classList.remove('hidden');
+       session1.classList.add('hidden');
+       navButtons.classList.add('hidden');
+       window.scrollTo(0, 0);
+     }
+     function showStep1() {
+       session0.classList.add('hidden');
+       session1.classList.remove('hidden');
+       navButtons.classList.remove('hidden');
+       window.scrollTo(0, 0);
+     }
+     step0Next.addEventListener('click', function () {
+       if (!state.segment) { showStep0Error('Vui lòng chọn phân khúc khách hàng.'); return; }
+       if (!state.selected) { showStep0Error('Vui lòng chọn ngày gửi tin trên lịch.'); return; }
+       var p0 = state.selected.split('-');
+       if (new Date(+p0[0], +p0[1] - 1, +p0[2]) < minDate()) {
+         state.selected = '';
+         render();
+         showStep0Error('Ngày đã chọn không còn hợp lệ. Vui lòng chọn lại ngày trên lịch.');
+         return;
+       }
+       segmentInput.value = state.segment;
+       sendDateInput.value = state.selected;
+       if (sendDateDisplay) {
+         var p = state.selected.split('-');
+         var d = new Date(+p[0], +p[1] - 1, +p[2]);
+         sendDateDisplay.textContent = DOW_FULL[d.getDay()] + ', ' + p[2] + '/' + p[1] + '/' + p[0];
+       }
+       showStep1();
+     });
+     document.querySelectorAll('.change-selection').forEach(function (b) { b.addEventListener('click', showStep0); });
+     form.addEventListener('reset', function () { setTimeout(showStep0, 0); });
+     showStep0();
+   });
+   </script>
+
+</body>
+</html>
